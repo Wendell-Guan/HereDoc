@@ -199,6 +199,7 @@ private struct LibraryHomeView: View {
 }
 
 private struct AskHomeView: View {
+    @State private var showRelay = false
     @Bindable var appModel: HereDocAppModel
     @Binding var prompt: String
 
@@ -243,6 +244,12 @@ private struct AskHomeView: View {
                             .font(.body)
                         ForEach(Array(answer.sources.enumerated()), id: \.offset) { _, source in
                             SourceCard(appModel: appModel, source: source)
+                        }
+                        if let question = appModel.answeredQuestion, !answer.sources.isEmpty {
+                            Button("Review passages with a model") { showRelay = true }
+                                .sheet(isPresented: $showRelay) {
+                                    RelayAnswerView(question: question, sources: answer.sources)
+                                }
                         }
                     }
                     .padding(18)
