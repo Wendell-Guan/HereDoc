@@ -21,6 +21,7 @@ final class HereDocAppModel {
     var providerProfiles: [AIProviderProfile] = []
     var documents: [DocumentLibraryItem] = []
     var expiringDocuments: [ExpiringDocumentHit] = []
+    var answeredQuestion: String?
     var latestAnswer: GroundedAnswer?
     var latestSearchHits: [SearchHit] = []
     var importStatus = "Ready to import PDF or image files."
@@ -77,6 +78,7 @@ final class HereDocAppModel {
     }
 
     func ask(_ question: String) async {
+        answeredQuestion = nil
         guard let documentStore else {
             searchStatus = "Database is not ready yet."
             return
@@ -96,6 +98,7 @@ final class HereDocAppModel {
 
         do {
             let result = try await queryEngine.answer(question: trimmed, using: documentStore)
+            answeredQuestion = trimmed
             latestAnswer = result.answer
             latestSearchHits = result.hits
             searchStatus = result.status

@@ -48,6 +48,19 @@ It is **not** yet the enterprise backend architecture.
 3. Review the shared modules.
 4. Create the `HereDocApp` iOS target in Xcode and import these package targets as local dependencies.
 
+## Optional model answer
+
+Search first. Under a grounded answer, choose **Review passages with a model**.
+Read the question and passages before sending. Enter a trusted HTTPS API root,
+a Chat Completions model ID and that endpoint's key. For example, a Deftrouter
+configuration pairs `https://api.deftrouter.com/v1` with `gpt-6.3-astra`.
+Leave off `/chat/completions` because the client appends it.
+
+Only **Send** contacts the provider, which may charge for the request.
+The app sends the question and displayed excerpts, keeping document identifiers
+and page coordinates local. The key is used for this request only.
+Closing the sheet returns to the local answer and its original sources.
+
 ## Suggested next build step
 
 Build the app in this order:
